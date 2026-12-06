@@ -29,7 +29,7 @@ export default function Footer({ sections, toggleTheme }) {
       <div className="wordmark" aria-hidden="true" data-r>{profile.name}</div>
       <div className="foot-base mono muted">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span className="keys-hint"><kbd>T</kbd> theme <kbd>A</kbd> accent <kbd>1</kbd>–<kbd>{sections.length}</kbd> sections</span>
+        <span className="keys-hint"><kbd>T</kbd> theme <kbd>1</kbd>–<kbd>{sections.length}</kbd> sections</span>
         <a href="#top">Back to top</a>
       </div>
     </footer>

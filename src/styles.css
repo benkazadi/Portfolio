@@ -226,7 +226,7 @@ h2 { font-size: clamp(2rem, 5.4vw, 3.9rem); line-height: 1.04; letter-spacing: -
 .sq { position: relative; display: grid; place-items: center; container-type: inline-size; transition: background 0.4s var(--ease); } .lt { background: var(--accent); } .dk { background: color-mix(in srgb, var(--bg), var(--muted) 30%); }
 .sq.from, .sq.to { background: color-mix(in srgb, #fff 80%, var(--surface)); } .sq.to .pc { animation: pop 0.5s var(--ease); } @keyframes pop { from { transform: scale(0.55); opacity: 0.3; } }
 .sq b { position: absolute; font-size: 9px; font-weight: 400; opacity: 0.6; } .rk { top: 2px; left: 3px; } .fl { bottom: 1px; right: 3px; }
-.pc { font-size: 64cqw; line-height: 1; } .pc.w { color: #f6f6f3; -webkit-text-stroke: 1px #1b1b1b; } .pc.b { color: var(--bg) }
+.pc { font-size: 64cqw; line-height: 1; } .pc.w { color: #f6f6f3; -webkit-text-stroke: 1px #1b1b1b; } .pc.b { color: #121314 }
 .ctrl { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .san { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 20px 0 16px; } .san button { padding: 2px 6px; border-radius: 4px; color: var(--muted); transition: all 0.25s var(--ease); } .san button:hover { color: var(--text); }
 .san button.on { background: var(--accent); color: var(--on-accent); } .comment { min-height: 3em; }
@@ -255,7 +255,7 @@ h2.big { font-size: clamp(2.3rem, 8vw, 6.5rem); max-width: 14ch; line-height: 1;
 .toast { padding: 3px 10px; border-radius: 4px; background: var(--accent); color: var(--on-accent); opacity: 0; transform: translateY(4px); transition: all 0.3s var(--ease); min-width: 4.5rem; text-align: center; } .toast.show { opacity: 1; transform: none; }
 .foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(56px, 9vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); }
 .foot-grid h4 { font-weight: 400; margin-bottom: 12px; } .foot-grid li a { display: inline-block; padding: 3px 0; transition: color 0.25s, transform 0.4s var(--ease); } .foot-grid li a:hover { color: var(--accent-fg); transform: translateX(6px); }
-.wordmark { margin-top: clamp(40px, 8vw, 88px); font-size: min(15.5vw, 12rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; white-space: nowrap; overflow: hidden; color: transparent; -webkit-text-stroke: 1px var(--line); user-select: none; transition: -webkit-text-stroke-color 0.6s var(--ease), color 0.6s var(--ease); }
+.wordmark { font-family: 'Courier New', Courier, monospace; margin-top: clamp(40px, 8vw, 88px); font-size: min(15.5vw, 12rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; white-space: nowrap; overflow: hidden; color: transparent; -webkit-text-stroke: 1px var(--line); user-select: none; transition: -webkit-text-stroke-color 0.6s var(--ease), color 0.6s var(--ease); }
 .wordmark:hover { -webkit-text-stroke-color: var(--accent); color: var(--accent-soft); }
 .foot-base { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
 .foot-base a:hover { color: var(--accent-fg); } kbd { font: inherit; padding: 1px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); margin: 0 2px; }
