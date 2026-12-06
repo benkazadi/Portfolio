@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react"
 import { useCallback, useEffect, useState } from 'react'
 import Backdrop from './components/Backdrop'
 import Nav from './components/Nav'
@@ -72,6 +73,7 @@ export default function App() {
         <Section i={6} id="writing" label="Writing" title="Notes"><Writing /></Section>
       </main>
       <Footer sections={SECTIONS} toggleTheme={toggleTheme} />
+      <Analytics />
     </>
   )
 }
