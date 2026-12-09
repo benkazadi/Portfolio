@@ -7,9 +7,13 @@ const KEYS = [
   ['A#4', 466.16], ['B4', 493.88], ['C5', 523.25],
 ]
 
+const parseTune = (s) => s.trim().split(/\s+/).map((t) => { const [n, b = '1'] = t.split(':'); return { n, b: +b || 1 } })
+
 export default function Piano() {
-  const audio = useRef(null), cv = useRef(null), raf = useRef(0), until = useRef(0)
+  const audio = useRef(null), cv = useRef(null), raf = useRef(0), until = useRef(0), timers = useRef([])
   const [down, setDown] = useState(() => new Set())
+  const [playing, setPlaying] = useState(null)
+  const [total, setTotal] = useState(0)
 
   const draw = (buf) => {
     const c = cv.current; if (!c) return
@@ -30,7 +34,8 @@ export default function Piano() {
     if (performance.now() < until.current) raf.current = requestAnimationFrame(loop)
     else { raf.current = 0; draw(null) }
   }
-  useEffect(() => { draw(null); return () => cancelAnimationFrame(raf.current) }, [])
+  const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = [] }
+  useEffect(() => { draw(null); return () => { cancelAnimationFrame(raf.current); clearTimers() } }, [])
 
   const ensure = () => {
     if (!audio.current) {
@@ -42,20 +47,39 @@ export default function Piano() {
     if (audio.current.c.state === 'suspended') audio.current.c.resume()
     return audio.current
   }
-  const play = (name, freq) => {
+
+  // dur (seconds) is set for tune notes; manual presses ring out for ~1.4s.
+  const play = (name, freq, dur) => {
     const { c, m } = ensure(), now = c.currentTime
+    const hold = dur ? Math.max(0.12, dur * 0.9) : 1.15
     const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain()
     o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = freq; o2.frequency.value = freq * 2
     g.gain.setValueAtTime(0.0001, now)
     g.gain.exponentialRampToValueAtTime(0.3, now + 0.012)
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4)
+    g.gain.exponentialRampToValueAtTime(0.0001, now + hold + 0.25)
     o.connect(g); o2.connect(g); g.connect(m)
-    o.start(now); o2.start(now); o.stop(now + 1.5); o2.stop(now + 1.5)
+    o.start(now); o2.start(now); o.stop(now + hold + 0.3); o2.stop(now + hold + 0.3)
     setDown((s) => new Set(s).add(name))
-    setTimeout(() => setDown((s) => { const n = new Set(s); n.delete(name); return n }), 170)
-    until.current = performance.now() + 1500
+    setTimeout(() => setDown((s) => { const n = new Set(s); n.delete(name); return n }), dur ? Math.max(110, dur * 880) : 170)
+    until.current = performance.now() + (hold + 0.4) * 1000
     if (!raf.current) raf.current = requestAnimationFrame(loop)
   }
+
+  const stop = () => { clearTimers(); setPlaying(null) }
+  const startTune = (i) => {
+    clearTimers()
+    const t = piano.learning[i], beat = 60 / (t.bpm || 100)
+    let at = 0
+    parseTune(t.tune).forEach(({ n, b }) => {
+      const d = b * beat, k = KEYS.find((x) => x[0] === n)
+      if (k) timers.current.push(setTimeout(() => play(k[0], k[1], d), at * 1000))
+      at += d
+    })
+    timers.current.push(setTimeout(() => setPlaying(null), at * 1000 + 350))
+    ensure() // inside the click, so the browser allows audio
+    setTotal(at); setPlaying(i)
+  }
+
   const onKey = (e) => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return
     const k = KEYS.find((x) => x[2] === e.key.toLowerCase())
@@ -87,7 +111,22 @@ export default function Piano() {
       <div>
         <h4 className="mono muted">Currently learning</h4>
         <ul className="plain">
-          {piano.learning.map((l) => <li key={l.piece}><strong>{l.piece}</strong><br /><span className="muted">{l.composer}</span></li>)}
+          {piano.learning.map((l, i) => (
+            <li key={l.piece} className={`${l.tune ? 'has-tune' : ''} ${playing === i ? 'playing' : ''}`}>
+              <div><strong>{l.piece}</strong><br /><span className="muted">{l.composer}</span></div>
+              {l.tune && (
+                <button className={`play mono ${playing === i ? 'on' : ''}`} aria-pressed={playing === i}
+                  aria-label={`${playing === i ? 'Stop' : 'Play'} ${l.piece}`}
+                  onClick={() => (playing === i ? stop() : startTune(i))}>
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    {playing === i ? <rect x="1" y="1" width="8" height="8" fill="currentColor" /> : <path d="M2 1l7 4-7 4z" fill="currentColor" />}
+                  </svg>
+                  {playing === i ? 'Stop' : 'Play'}
+                </button>
+              )}
+              {playing === i && <div className="prog" aria-hidden="true"><i style={{ '--dur': `${total}s` }} /></div>}
+            </li>
+          ))}
         </ul>
       </div>
     </div>

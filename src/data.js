@@ -72,17 +72,21 @@ export const skills = {
   ],
 }
 
-
 export const piano = {
-  intro: 'One octave. Click, drag across the keys to play',
+  intro: 'One octave. Click, drag across the keys, or focus the strip and play A W S E D F T G Y H U J K.',
   learning: [
     { piece: 'Gymnopédie No. 1', composer: 'Erik Satie' },
     { piece: 'Nocturne in E-flat, Op. 9 No. 2', composer: 'Frédéric Chopin' },
     { piece: 'Clair de Lune', composer: 'Claude Debussy' },
+    { piece: 'Ode to Joy', composer: 'Ludwig van Beethoven', bpm: 112,
+      tune: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2' },
+    { piece: 'Twinkle, Twinkle, Little Star', composer: 'Traditional', bpm: 108,
+      tune: 'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2' },
+    { piece: 'Frère Jacques', composer: 'Traditional (simplified)', bpm: 120,
+      tune: 'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4 C4 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4 C4 C4 G4 C4:2' },
   ],
 }
 
-// Paste any PGN. Include a [FEN "..."] header for puzzles that start mid-game.
 export const chess = {
   title: 'Légal’s Mate',
   note: 'Give up the queen to drag the defender out of position, then finish with a minor-piece mate.',
