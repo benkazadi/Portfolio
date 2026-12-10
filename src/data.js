@@ -160,9 +160,3 @@ export const art = [
     note: 'Soft edges and patient glazing. The background recedes in layers.',
     src: '/art/mona-lisa.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg' },
 ]
-
-export const writing = [
-  { title: 'Why I stopped using global state for server data', date: '2025-09', read: '6 min', href: '#' },
-  { title: 'A field guide to keyboard accessibility', date: '2025-03', read: '9 min', href: '#' },
-  { title: 'Designing a job scheduler you can reason about', date: '2024-11', read: '12 min', href: '#' },
-]

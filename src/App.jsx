@@ -8,12 +8,11 @@ import About from './components/About'
 import Work from './components/Work'
 import Skills from './components/Skills'
 import Craft from './components/Craft'
-import Writing from './components/Writing'
 import Footer from './components/Footer'
 import { accents, projects, skills } from './data'
 import { reduced } from './hooks'
 
-const SECTIONS = [['about', 'About'], ['work', 'Work'], ['skills', 'Toolkit'], ['craft', 'Craft'], ['writing', 'Writing'], ['contact', 'Contact']]
+const SECTIONS = [['about', 'About'], ['work', 'Work'], ['skills', 'Toolkit'], ['craft', 'Craft'], ['contact', 'Contact']]
 const root = document.documentElement
 
 export default function App() {
@@ -70,7 +69,6 @@ export default function App() {
         <Section i={2} id="work" label="Work" title="Selected work" meta={`${projects.length} projects`}><Work highlight={used} /></Section>
         <Section i={3} id="skills" label="Toolkit" title="Tools I reach for"><Skills active={skill} setActive={setSkill} /></Section>
         <Section i={5} id="craft" label="Craft" title="Off-screen craft" meta="piano / chess / art"><Craft /></Section>
-        <Section i={6} id="writing" label="Writing" title="Notes"><Writing /></Section>
       </main>
       <Footer sections={SECTIONS} toggleTheme={toggleTheme} />
       <Analytics />
