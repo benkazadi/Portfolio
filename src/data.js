@@ -94,22 +94,71 @@ export const chess = {
   comments: { 9: 'The bait: take the knight and the queen goes.', 10: 'Check pulls the king forward.', 12: 'Mate. Bishop and two knights are enough.' },
 }
 
-const plate = (bg, a, b, shape) => {
-  const s = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='${bg}'/>${shape(a, b)}</svg>`
-  return `data:image/svg+xml;utf8,${encodeURIComponent(s)}`
-}
-// Replace each `src` with your own image path (e.g. '/art/study-01.jpg').
+// Interactive tactics. `solution` holds every accepted first move (SAN);
+// `line` is the full continuation played back after a correct answer.
+export const puzzles = [
+  {
+    id: 'fork', title: 'Knight fork', goal: 'White to move and win the rook.',
+    fen: 'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',
+    solution: ['Nc7+'], line: ['Nc7+', 'Kd7', 'Nxa8'],
+    hint: 'A knight can attack the king and the rook from one square.',
+    idea: 'A fork is one piece attacking two targets at once. Knights fork best because their attack pattern is easy to miss.',
+    explain: 'Nc7+ checks the king on e8 and hits the rook on a8 at the same time. The king has to move, so the rook is lost.',
+  },
+  {
+    id: 'backrank', title: 'Back-rank mate', goal: 'White to move and mate in one.',
+    fen: '6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1',
+    solution: ['Re8#'], line: ['Re8#'],
+    hint: 'The black king is boxed in by its own pawns. Which file is free?',
+    idea: 'A castled king can become a prisoner of its own pawns. A rook or queen that reaches the back rank then delivers mate.',
+    explain: 'Re8# slides along the back rank. The f7, g7 and h7 pawns take away every flight square, and nothing can block the check.',
+  },
+  {
+    id: 'double', title: 'Double check', goal: 'White to move and win the queen.',
+    fen: '8/4q1k1/8/8/3N4/8/1B6/6K1 w - - 0 1',
+    solution: ['Nf5+'], line: ['Nf5+', 'Kg6', 'Nxe7'],
+    hint: 'Move the knight so it both uncovers the bishop and attacks the queen.',
+    idea: 'Double check means two pieces give check at once. The king must move, because blocking or capturing only stops one check.',
+    explain: 'Nf5+ uncovers the bishop on b2 and lands on a square that attacks the queen. Because it is double check, Black has no time to save the queen.',
+  },
+  {
+    id: 'skewer', title: 'Skewer the queen', goal: 'White to move and win the queen.',
+    fen: '4q3/4k3/8/8/8/8/8/R5K1 w - - 0 1',
+    solution: ['Re1+'], line: ['Re1+', 'Kf6', 'Rxe8'],
+    hint: 'Line the rook up with the king, with the queen sitting behind it.',
+    idea: 'A skewer is the reverse of a pin: the more valuable piece is in front. Check the king and take what stands behind it.',
+    explain: 'Re1+ attacks the king along the e-file. The king must step aside, exposing the queen on e8, and Rxe8 collects it.',
+  },
+  {
+    id: 'queenskewer', title: 'Queen skewer', goal: 'White to move and win the rook.',
+    fen: '7r/6k1/8/7p/8/8/7Q/6K1 w - - 0 1',
+    solution: ['Qe5+'], line: ['Qe5+', 'Kg6', 'Qxh8'],
+    hint: 'Find the diagonal that checks the king and points at the rook.',
+    idea: 'Diagonals are highways for the queen and bishop. A check along one can force the king off the line of a second target.',
+    explain: 'Qe5+ checks along the a1–h8 diagonal. Once the king leaves g7, the same diagonal reaches the rook on h8, so Qxh8 wins it.',
+  },
+]
+
+// Public-domain works kept as a reference shelf.
 export const art = [
-  { title: 'Study in two circles', medium: 'Gouache on paper', year: 2025, note: 'Warm-up from a sketchbook, fifteen minutes.',
-    src: plate('#d8d4c8', '#2f5d57', '#b8553a', (a, b) => `<circle cx='160' cy='230' r='110' fill='${a}'/><circle cx='250' cy='290' r='80' fill='${b}' opacity='.9'/>`) },
-  { title: 'Horizon, loose', medium: 'Ink wash', year: 2025, note: 'Single pass, no pencil underdrawing.',
-    src: plate('#e6e3da', '#2b2d33', '#8f9aa3', (a, b) => `<rect y='300' width='400' height='200' fill='${b}'/><rect y='280' width='400' height='6' fill='${a}'/><circle cx='290' cy='170' r='40' fill='${a}'/>`) },
-  { title: 'Stairwell', medium: 'Charcoal', year: 2024, note: 'Value study of a stairwell at noon.',
-    src: plate('#cfcbc0', '#25262a', '#6f7378', (a, b) => `<path d='M40 460 L40 360 L120 360 L120 280 L200 280 L200 200 L280 200 L280 120 L360 120 L360 460Z' fill='${a}'/><path d='M360 120 L360 460 L300 460 L300 140Z' fill='${b}'/>`) },
-  { title: 'Fragments', medium: 'Collage and pencil', year: 2024, note: 'Torn paper, graphite and one stubborn line.',
-    src: plate('#dad6cb', '#9c3d2a', '#3a4a60', (a, b) => `<rect x='70' y='90' width='150' height='190' fill='${a}'/><rect x='170' y='200' width='170' height='210' fill='${b}' opacity='.9'/><line x1='40' y1='60' x2='360' y2='450' stroke='#222' stroke-width='3'/>`) },
-  { title: 'Night market', medium: 'Gouache', year: 2023, note: 'Colour-key study, three hues only.',
-    src: plate('#1f2a33', '#e0a53c', '#4e8f86', (a, b) => `<rect x='50' y='260' width='300' height='180' fill='${b}'/><circle cx='120' cy='180' r='36' fill='${a}'/><circle cx='220' cy='150' r='26' fill='${a}' opacity='.8'/><circle cx='300' cy='200' r='30' fill='${a}' opacity='.6'/>`) },
+  { title: 'The Great Wave off Kanagawa', artist: 'Katsushika Hokusai', year: '1831', medium: 'Woodblock print',
+    note: 'Motion held still: the curl of the wave against a quiet mountain.',
+    src: '/art/great-wave.jpg', credit: 'https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg' },
+  { title: 'Girl with a Pearl Earring', artist: 'Johannes Vermeer', year: '1665', medium: 'Oil on canvas',
+    note: 'One highlight does almost all the work. A lesson in restraint.',
+    src: '/art/girl-pearl-earring.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg' },
+  { title: 'The Starry Night', artist: 'Vincent van Gogh', year: '1889', medium: 'Oil on canvas',
+    note: 'Sky and village share one rhythm. Colour carrying motion.',
+    src: '/art/starry-night.jpg', credit: 'https://commons.wikimedia.org/wiki/File:VanGogh-starry_night.jpg' },
+  { title: 'Wanderer above the Sea of Fog', artist: 'Caspar David Friedrich', year: '1818', medium: 'Oil on canvas',
+    note: 'Scale through silhouette: the figure small, the world enormous.',
+    src: '/art/wanderer.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg' },
+  { title: 'The Kiss', artist: 'Gustav Klimt', year: '1907–08', medium: 'Oil and gold leaf on canvas',
+    note: 'Pattern doing the job of light. Gold as a material, not a colour.',
+    src: '/art/the-kiss.jpg', credit: 'https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg' },
+  { title: 'Mona Lisa', artist: 'Leonardo da Vinci', year: 'c. 1503–1519', medium: 'Oil on poplar panel',
+    note: 'Soft edges and patient glazing. The background recedes in layers.',
+    src: '/art/mona-lisa.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg' },
 ]
 
 export const writing = [

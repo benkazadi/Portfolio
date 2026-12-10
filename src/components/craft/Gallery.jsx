@@ -35,12 +35,15 @@ export default function Gallery() {
   const a = i !== null ? art[i] : null
   return (
     <>
+      <p className="muted small gallery-intro">
+        Public-domain works I keep coming back to, a reference shelf for colour, value and composition. Click one to look closer.
+      </p>
       <ul className="strip" ref={strip} tabIndex={0} aria-label="Artwork, scrollable" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up}>
         {art.map((x, idx) => (
           <li key={x.title}>
-            <button ref={(el) => (thumbs.current[idx] = el)} onClick={() => { if (!drag.current.moved) open(idx) }} aria-label={`Open ${x.title}`}>
-              <img src={x.src} alt={`${x.title}, ${x.medium}`} loading="lazy" draggable="false" />
-              <span className="mono muted cap">{x.medium}, {x.year}</span>
+            <button ref={(el) => (thumbs.current[idx] = el)} onClick={() => { if (!drag.current.moved) open(idx) }} aria-label={`Open ${x.title} by ${x.artist}`}>
+              <img src={x.src} alt={`${x.title} by ${x.artist}, ${x.medium}`} loading="lazy" draggable="false" />
+              <span className="mono muted cap">{x.artist} · {x.year}</span>
             </button>
           </li>
         ))}
@@ -48,8 +51,12 @@ export default function Gallery() {
       {a && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={a.title} onClick={close}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img ref={img} src={a.src} alt={`${a.title}, ${a.medium}`} />
-            <figcaption><strong>{a.title}</strong> <span className="muted">{a.medium}, {a.year}</span><br /><span className="muted small">{a.note}</span></figcaption>
+            <img ref={img} src={a.src} alt={`${a.title} by ${a.artist}, ${a.medium}`} />
+            <figcaption>
+              <strong>{a.title}</strong> <span className="muted">{a.artist} · {a.medium}, {a.year}</span><br />
+              <span className="muted small">{a.note}</span><br />
+              <a className="mono small credit" href={a.credit} target="_blank" rel="noreferrer">Public domain · source ↗</a>
+            </figcaption>
           </figure>
           <div className="lb-ctrl" onClick={(e) => e.stopPropagation()}>
             <button className="btn sm" onClick={() => step(-1)}>Previous</button>
